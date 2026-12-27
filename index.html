@@ -626,10 +626,16 @@ const NFL_SCHEDULE = {
     {away:"Patriots",   awayAbbr:"NE",  home:"Jets",       homeAbbr:"NYJ", kickoff:"2026-12-27T13:00:00-05:00", dateLabel:"Sun Dec 27 · 1:00 PM ET"},
     {away:"Browns",     awayAbbr:"CLE", home:"Ravens",     homeAbbr:"BAL", kickoff:"2026-12-27T13:00:00-05:00", dateLabel:"Sun Dec 27 · 1:00 PM ET"},
     {away:"Chargers",   awayAbbr:"LAC", home:"Dolphins",   homeAbbr:"MIA", kickoff:"2026-12-27T13:00:00-05:00", dateLabel:"Sun Dec 27 · 1:00 PM ET"},
-    {away:"Cardinals",  awayAbbr:"ARI", home:"Raiders",    homeAbbr:"LV",  kickoff:"2026-12-27T16:05:00-05:00", dateLabel:"Sun Dec 27 · 4:05 PM ET"},
+    {away:"Titans",     awayAbbr:"TEN", home:"Raiders",    homeAbbr:"LV",  kickoff:"2026-12-27T16:05:00-05:00", dateLabel:"Sun Dec 27 · 4:05 PM ET"},
     {away:"49ers",      awayAbbr:"SF",  home:"Chiefs",     homeAbbr:"KC",  kickoff:"2026-12-27T16:25:00-05:00", dateLabel:"Sun Dec 27 · 4:25 PM ET"},
     {away:"Jaguars",    awayAbbr:"JAX", home:"Cowboys",    homeAbbr:"DAL", kickoff:"2026-12-27T20:20:00-05:00", dateLabel:"Sun Dec 27 · 8:20 PM ET"},
     {away:"Giants",     awayAbbr:"NYG", home:"Lions",      homeAbbr:"DET", kickoff:"2026-12-28T20:15:00-05:00", dateLabel:"Mon Dec 28 · 8:15 PM ET"},
+    // Added after the week started: kept at the end so the ids of games 1-11 (and their picks) don't shift.
+    {away:"Bengals",    awayAbbr:"CIN", home:"Colts",      homeAbbr:"IND", kickoff:"2026-12-26T16:30:00-05:00", dateLabel:"Sat Dec 26 · 4:30 PM ET"},
+    {away:"Commanders", awayAbbr:"WSH", home:"Vikings",    homeAbbr:"MIN", kickoff:"2026-12-26T20:00:00-05:00", dateLabel:"Sat Dec 26 · 8:00 PM ET"},
+    {away:"Buccaneers", awayAbbr:"TB",  home:"Falcons",    homeAbbr:"ATL", kickoff:"2026-12-27T13:00:00-05:00", dateLabel:"Sun Dec 27 · 1:00 PM ET", spread:"Buccaneers -3.5", total:"O/U 40.5"},
+    {away:"Cardinals",  awayAbbr:"ARI", home:"Saints",     homeAbbr:"NO",  kickoff:"2026-12-27T13:00:00-05:00", dateLabel:"Sun Dec 27 · 1:00 PM ET", spread:"Saints -7.5", total:"O/U 44.5"},
+    {away:"Panthers",   awayAbbr:"CAR", home:"Steelers",   homeAbbr:"PIT", kickoff:"2026-12-27T13:00:00-05:00", dateLabel:"Sun Dec 27 · 1:00 PM ET", spread:"Panthers -3", total:"O/U 42.5"},
   ],
   17: [
     {away:"Ravens",     awayAbbr:"BAL", home:"Bengals",    homeAbbr:"CIN", kickoff:"2026-12-31T20:15:00-05:00", dateLabel:"Thu Dec 31 · 8:15 PM ET"},
@@ -677,7 +683,7 @@ function buildScheduleWeek(week) {
     spread: g.spread || null,  // use opening line from schedule as seed
     total: g.total || null,    // Odds API will update with current line
     status: "upcoming", homeScore: null, awayScore: null,
-  }));
+  })).sort((a, b) => new Date(a.kickoff) - new Date(b.kickoff)); // ids stay by list position; display by kickoff
 }
 
 // ── Odds API ──────────────────────────────────────────────────────────────────
